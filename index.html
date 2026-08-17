@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tentative Revival Plan Generator v2.0</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+
+        <h1>Tentative Revival Plan Generator</h1>
+
+        <div class="version">
+            Version 2.0
+        </div>
+
+    </header>
+
+    <section class="details">
+
+        <div class="input-group">
+
+            <label>Unit Name</label>
+
+            <input
+            type="text"
+            id="unitName"
+            placeholder="UNIT-1">
+
+        </div>
+
+        <div class="input-group">
+
+            <label>Work Description</label>
+
+            <input
+            type="text"
+            id="workDescription"
+            placeholder="Boiler Tube Leakage">
+
+        </div>
+
+        <div class="input-group">
+
+            <label>Unit Stoppage Time</label>
+
+            <input
+            type="datetime-local"
+            id="stopTime">
+
+        </div>
+
+    </section>
+
+    <section class="toolbar">
+
+    <button id="addActivity">
+
+        + Add Activity
+
+    </button>
+
+    <button id="exportExcel">
+
+        📊 Export Excel
+
+    </button>
+
+    <button id="exportPDF">
+
+        📄 Export PDF
+
+    </button>
+
+</section>
+
+<div id="scheduleWarning" class="schedule-warning"></div>
+
+    <section>
+
+        <table id="activityTable">
+
+            <thead>
+
+                <tr>
+
+                    <th>Sl</th>
+
+                    <th>Activity</th>
+
+                    <th>Duration (hrs)</th>
+
+                    <th>Start</th>
+
+                    <th>End</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <section class="summary">
+
+        <div class="card">
+
+            <h3>Total Activities</h3>
+
+            <p id="totalActivities">0</p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Total Hours</h3>
+
+            <p id="totalHours">0</p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Synchronization</h3>
+
+            <p id="syncTime">--</p>
+
+        </div>
+
+    </section>
+
+<section class="gantt">
+
+    <h2>Revival Timeline</h2>
+
+    <div id="ganttChart">
+
+    </div>
+
+</section>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+
+</body>
+
+</html>
