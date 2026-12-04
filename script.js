@@ -3575,8 +3575,25 @@ sheet.getCell("C4").value = workDescription || "-";
 
     if(stopValue){
 
-        sheet.getCell("C5").value =
-        new Date(stopValue);
+        const [datePart, timePart] =
+stopValue.split("T");
+
+const [year, month, day] =
+datePart.split("-").map(Number);
+
+const [hours, minutes] =
+timePart.split(":").map(Number);
+
+sheet.getCell("C5").value =
+new Date(
+    Date.UTC(
+        year,
+        month - 1,
+        day,
+        hours,
+        minutes
+    )
+);
 
         sheet.getCell("C5").numFmt =
         "dd-mm-yyyy hh:mm";
@@ -4314,8 +4331,6 @@ function createExcelJSGantt(workbook){
 
     const timelineStart =
     new Date(stopTime);
-
-    timelineStart.setMinutes(0,0,0);
 
 
     const latestEndTime =
